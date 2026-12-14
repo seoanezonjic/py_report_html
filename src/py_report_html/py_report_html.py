@@ -1036,7 +1036,7 @@ class Py_report_html:
         def config_chart(options, config, data_structure, object_id):
             samples, variables, values, x, z = self.get_data_structure_vars(data_structure)
             config['graphType'] = 'BarLine'
-            config["lineType"] = "spline"
+            if not config.get("lineType"): config["lineType"] = "spline"
             if options.get('xAxis') == None: 
                 config['xAxis'] = [variables[n] for n in range(len(variables)//2)]
             else:
@@ -1054,7 +1054,7 @@ class Py_report_html:
         def config_chart(options, config, data_structure, object_id):
             samples, variables, values, x, z = self.get_data_structure_vars(data_structure)
             config['graphType'] = 'DotLine'
-            config["lineType"] = "spline"
+            if not config.get("lineType"): config["lineType"] = "spline"
             if options.get('xAxis') == None: 
                 config['xAxis'] = [variables[n] for n in range(len(variables)//2)]
             else:
@@ -1072,7 +1072,7 @@ class Py_report_html:
         def config_chart(options, config, data_structure, object_id):
             samples, variables, values, x, z = self.get_data_structure_vars(data_structure)
             config['graphType'] = 'AreaLine'
-            config["lineType"] = "rect"
+            if not config.get("lineType"): config["lineType"] = "rect"
             config.update({"objectBorderColor":"false",
                             "objectColorTransparency":0.7})
             if options.get('xAxis') == None: 
@@ -1114,7 +1114,7 @@ class Py_report_html:
         def config_chart(options, config, data_structure, object_id):
             samples, variables, values, x, z = self.get_data_structure_vars(data_structure)
             config['graphType'] = 'StackedLine'
-            config["lineType"] = "spline"
+            if not config.get("lineType"): config["lineType"] = "spline"
             if options.get('xAxis') == None: 
                 config['xAxis'] = [variables[n] for n in range(len(variables)//2)]
             else:
